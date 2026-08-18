@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Menghitung</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu button {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #f1f1f1;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .menu button:hover {
+            background: #6a11cb;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .game {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            background: #f5f5f5;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #555;
+        }
+
+        .soal {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 35px 0;
+            color: #333;
+        }
+
+        #jawaban {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 20px;
+            text-align: center;
+            outline: none;
+        }
+
+        #jawaban:focus {
+            border-color: #6a11cb;
+        }
+
+        .cek,
+        .next,
+        .hasil button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cek {
+            background: #6a11cb;
+        }
+
+        .next {
+            background: #2575fc;
+            display: none;
+        }
+
+        #pesan {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        .hasil {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .hasil h2 {
+            color: #333;
+        }
+
+        .hasil p {
+            margin-top: 15px;
+            color: #777;
+        }
+
+        #skorAkhir {
+            font-size: 60px;
+            font-weight: bold;
+            color: #6a11cb;
+            margin: 15px;
+        }
+
+        .hasil button {
+            background: #6a11cb;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .soal {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>🧮 Belajar Menghitung</h1>
+            <p class="subtitle">
+                Asah kemampuan berhitungmu!
+            </p>
+
+            <!-- MENU -->
+            <div class="menu">
+
+                <button onclick="mulaiGame('tambah')">
+                    ➕ Penjumlahan
+                </button>
+
+                <button onclick="mulaiGame('kurang')">
+                    ➖ Pengurangan
+                </button>
+
+                <button onclick="mulaiGame('kali')">
+                    ✖️ Perkalian
+                </button>
+
+                <button onclick="mulaiGame('bagi')">
+                    ➗ Pembagian
+                </button>
+
+            </div>
+
+
+            <!-- GAME -->
+            <div id="game" class="game">
+
+                <div class="info">
+
+                    <span>
+                        Soal: <b id="nomor">1</b>/10
+                    </span>
+
+                    <span>
+                        Skor: <b id="skor">0</b>
+                    </span>
+
+                </div>
+
+
+                <div class="soal" id="soal">
+                    5 + 5 = ?
+                </div>
+
+
+                <input
+                    type="number"
+                    id="jawaban"
+                    placeholder="Masukkan jawaban"
+                    autocomplete="off"
+                >
+
+
+                <button class="cek" onclick="cekJawaban()">
+                    Cek Jawaban
+                </button>
+
+
+                <p id="pesan"></p>
+
+
+                <button
+                    class="next"
+                    id="nextButton"
+                    onclick="soalBerikutnya()"
+                >
+                    Soal Berikutnya →
+                </button>
+
+            </div>
+
+
+            <!-- HASIL -->
+            <div id="hasil" class="hasil">
+
+                <h2>🎉 Permainan Selesai!</h2>
+
+                <p>Skor kamu:</p>
+
+                <div id="skorAkhir">
+                    0
+                </div>
+
+                <button onclick="kembali()">
+                    🔄 Main Lagi
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let operasi = "";
+
+        let angka1 = 0;
+        let angka2 = 0;
+
+        let jawabanBenar = 0;
+
+        let nomorSoal = 1;
+        let skor = 0;
+
+        let sudahDijawab = false;
+
+
+        // MEMULAI GAME
+        function mulaiGame(jenis) {
+
+            operasi = jenis;
+
+            nomorSoal = 1;
+            skor = 0;
+
+            document.querySelector(".menu").style.display = "none";
+
+            document.querySelector(".game").style.display = "block";
+
+            document.querySelector(".hasil").style.display = "none";
+
+            document.getElementById("skor").textContent = skor;
+
+            document.getElementById("nomor").textContent = nomorSoal;
+
+            buatSoal();
+        }
+
+
+        // MEMBUAT SOAL
+        function buatSoal() {
+
+            sudahDijawab = false;
+
+            document.getElementById("jawaban").value = "";
+
+            document.getElementById("pesan").textContent = "";
+
+            document.getElementById("nextButton").style.display = "none";
+
+
+            angka1 = Math.floor(Math.random() * 20) + 1;
+            angka2 = Math.floor(Math.random() * 20) + 1;
+
+            let soalText = "";
+
+            if (operasi === "tambah") {
+                jawabanBenar = angka1 + angka2;
+                soalText = `${angka1} + ${angka2} = ?`;
+            } else if (operasi === "kurang") {
+                jawabanBenar = angka1 - angka2;
+                soalText = `${angka1} - ${angka2} = ?`;
+            } else if (operasi === "kali") {
+                jawabanBenar = angka1 * angka2;
+                soalText = `${angka1} × ${angka2} = ?`;
+            } else if (operasi === "bagi") {
+                jawabanBenar = Math.floor(angka1 / angka2);
+                soalText = `${angka1} ÷ ${angka2} = ?`;
+            }
+
+            document.getElementById("soal").textContent = soalText;
+            document.getElementById("jawaban").focus();
+        }
+
+
+        // CEK JAWABAN
+        function cekJawaban() {
+
+            if (sudahDijawab) return;
+
+            const jawaban = parseInt(document.getElementById("jawaban").value);
+            const pesan = document.getElementById("pesan");
+
+            if (isNaN(jawaban)) {
+                pesan.textContent = "Masukkan angka terlebih dahulu!";
+                pesan.style.color = "#ff6b6b";
+                return;
+            }
+
+            sudahDijawab = true;
+
+            if (jawaban === jawabanBenar) {
+                pesan.textContent = "✅ Benar!";
+                pesan.style.color = "green";
+                skor++;
+                document.getElementById("skor").textContent = skor;
+            } else {
+                pesan.textContent = `❌ Salah! Jawaban yang benar adalah ${jawabanBenar}`;
+                pesan.style.color = "red";
+            }
+
+            document.getElementById("nextButton").style.display = "block";
+        }
+
+
+        // SOAL BERIKUTNYA
+        function soalBerikutnya() {
+
+            nomorSoal++;
+
+            if (nomorSoal <= 10) {
+                document.getElementById("nomor").textContent = nomorSoal;
+                buatSoal();
+            } else {
+                selesaiGame();
+            }
+        }
+
+
+        // SELESAI GAME
+        function selesaiGame() {
+
+            document.querySelector(".game").style.display = "none";
+            document.querySelector(".hasil").style.display = "block";
+
+            document.getElementById("skorAkhir").textContent = skor;
+        }
+
+
+        // KEMBALI KE MENU
+        function kembali() {
+
+            document.querySelector(".menu").style.display = "grid";
+            document.querySelector(".game").style.display = "none";
+            document.querySelector(".hasil").style.display = "none";
+
+            nomorSoal = 1;
+            skor = 0;
+            operasi = "";
+        }
+
+    </script>

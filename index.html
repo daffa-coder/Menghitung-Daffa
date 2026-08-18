@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Menghitung Daffa</h1>
+            <p>Silakan login ke akun Anda</p>
+
+            <form id="loginForm">
+                <div class="input-box">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+
+                <div class="remember">
+                    <label>
+                        <input type="checkbox">
+                        Ingat saya
+                    </label>
+                    <a href="#" onclick="tampilkanPassword(event)">Lupa password?</a>
+                </div>
+
+                <button type="submit">LOGIN</button>
+
+                <p id="message"></p>
+            </form>
+
+            <div class="register">
+                Belum punya akun? <a href="#">Daftar sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function tampilkanPassword(event) {
+            event.preventDefault();
+            alert("Password kamu adalah: 11042009");
+        }
+    </script>
+</body>
+</html>
